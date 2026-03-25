@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria do Evandro 🍕</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== HEADER / NAV ===== -->
+<header class="header" id="header">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🍕</span>
+            <div class="brand-text">
+                <span class="brand-name">Pizzaria</span>
+                <span class="brand-sub">do Evandro</span>
+            </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio" class="nav-link">Início</a></li>
+            <li><a href="#cardapio" class="nav-link">Cardápio</a></li>
+            <li><a href="#sobre" class="nav-link">Sobre</a></li>
+            <li><a href="#depoimentos" class="nav-link">Avaliações</a></li>
+            <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">🔥 Aberto agora • Delivery disponível</div>
+        <h1 class="hero-title">A melhor pizza<br><span class="text-accent">artesanal</span> da cidade</h1>
+        <p class="hero-subtitle">Ingredientes frescos, massa feita na hora e muito amor em cada fatia. Tem 15 anos fazendo a diferença na sua noite.</p>
+        <div class="hero-cta">
+            <a href="#cardapio" class="btn btn-primary">
+                <i class="fas fa-pizza-slice"></i> Ver Cardápio
+            </a>
+            <a href="https://wa.me/5511999999999?text=Olá! Quero fazer um pedido!" class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Pedir no WhatsApp
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <strong>+5.000</strong>
+                <span>Pizzas entregues</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <strong>15 anos</strong>
+                <span>De tradição</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <strong>4.9 ⭐</strong>
+                <span>Avaliação média</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <a href="#cardapio"><i class="fas fa-chevron-down"></i></a>
+    </div>
+</section>
+
+<!-- ===== FAIXA DESTAQUE ===== -->
+<div class="promo-bar">
+    <div class="promo-bar-inner">
+        <span>🍕 Massa artesanal feita na hora</span>
+        <span class="separator">•</span>
+        <span>🏠 Delivery em até 45 min</span>
+        <span class="separator">•</span>
+        <span>💳 Aceitamos todos os cartões e PIX</span>
+        <span class="separator">•</span>
+    </div>
+</div>
+
+<!-- ===== CARDÁPIO ===== -->
+<section class="section" id="cardapio">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Nosso Cardápio</span>
+            <h2 class="section-title">Escolha sua<br><span class="text-accent">favorita</span></h2>
+            <p class="section-subtitle">Todas as pizzas são feitas com molho de tomate especial da casa e ingredientes selecionados</p>
+        </div>
+
+        <!-- Filtros de Categoria -->
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" onclick="filterCategory('todos')">🍕 Todos</button>
+            <button class="filter-btn" onclick="filterCategory('classicas')">🧀 Clássicas</button>
+            <button class="filter-btn" onclick="filterCategory('especiais')">⭐ Especiais</button>
+            <button class="filter-btn" onclick="filterCategory('doces')">🍫 Doces</button>
+            <button class="filter-btn" onclick="filterCategory('bebidas')">🥤 Bebidas</button>
+        </div>
+
+        <!-- Grid de Pizzas -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- Preenchido via JS -->
+        </div>
+    </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="section section-dark" id="sobre">
+    <div class="container">
+        <div class="sobre-grid">
+            <div class="sobre-img-wrap">
+                <div class="sobre-img-card">
+                    <div class="pizza-illustration">
+                        <div class="pizza-big">🍕</div>
+                        <div class="floating-emojis">
+                            <span class="fe fe1">🧀</span>
+                            <span class="fe fe2">🍅</span>
+                            <span class="fe fe3">🌿</span>
+                            <span class="fe fe4">🔥</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sobre-badge-card">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <strong>Melhor Pizzaria</strong>
+                        <span>da Região 2024</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sobre-content">
+                <span class="section-tag">Nossa História</span>
+                <h2 class="section-title">Uma paixão que <span class="text-accent">começou em família</span></h2>
+                <p>Em 2009, Evandro Souza abriu as portas de uma pequena pizzaria no bairro com a missão de servir pizzas artesanais de verdade — aquelas que lembram a infância e fazem você querer mais.</p>
+                <p>Hoje, com 15 anos de história, mantemos a mesma receita secreta de massa, o mesmo cuidado nos ingredientes e, acima de tudo, o mesmo amor por cada pizza que sai do nosso forno a lenha.</p>
+                <div class="sobre-features">
+                    <div class="feature-item">
+                        <i class="fas fa-fire"></i>
+                        <div>
+                            <strong>Forno a lenha</strong>
+                            <span>Sabor autêntico de pizzaria italiana</span>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <strong>Ingredientes frescos</strong>
+                            <span>Selecionados diariamente</span>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Delivery rápido</strong>
+                            <span>Entrega em até 45 minutos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section class="section" id="depoimentos">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Avaliações</span>
+            <h2 class="section-title">O que nossos clientes <span class="text-accent">dizem</span></h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p>"A melhor pizza que já comi na vida! A massa é incrível, crocante por fora e macia por dentro. Sempre peço a Quatro Queijos!"</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">A</div>
+                    <div>
+                        <strong>Amanda Ferreira</strong>
+                        <span>Cliente fiel há 5 anos</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card review-featured">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Entrega super rápida e pizza chegou quentinha! A Frango com Catupiry é simplesmente perfeita. Recomendo demais para todo mundo!"</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">C</div>
+                    <div>
+                        <strong>Carlos Menezes</strong>
+                        <span>Via Google Maps</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p>"O Evandro é muito atencioso! Pedimos para uma festa e ficou tudo perfeito. As pizzas doces também são uma delícia. Voltarei sempre!"</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">R</div>
+                    <div>
+                        <strong>Renata Oliveira</strong>
+                        <span>Via iFood</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== REDES SOCIAIS ===== -->
+<section class="section section-accent" id="redes">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag" style="background:rgba(255,255,255,0.2);color:#fff">Redes Sociais</span>
+            <h2 class="section-title" style="color:#fff">Siga a gente e<br><span style="color:#FFD700">fique por dentro!</span></h2>
+            <p class="section-subtitle" style="color:rgba(255,255,255,0.8)">Novidades, promoções exclusivas e aquele conteúdo que dá água na boca</p>
+        </div>
+        <div class="social-grid">
+            <a href="https://instagram.com/pizzariadoevandro" target="_blank" class="social-card instagram">
+                <i class="fab fa-instagram"></i>
+                <div class="social-info">
+                    <strong>Instagram</strong>
+                    <span>@pizzariadoevandro</span>
+                    <small>+2.3k seguidores</small>
+                </div>
+                <i class="fas fa-arrow-right social-arrow"></i>
+            </a>
+            <a href="https://facebook.com/pizzariadoevandro" target="_blank" class="social-card facebook">
+                <i class="fab fa-facebook"></i>
+                <div class="social-info">
+                    <strong>Facebook</strong>
+                    <span>/pizzariadoevandro</span>
+                    <small>+1.8k curtidas</small>
+                </div>
+                <i class="fas fa-arrow-right social-arrow"></i>
+            </a>
+            <a href="https://wa.me/5511999999999" target="_blank" class="social-card whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <div class="social-info">
+                    <strong>WhatsApp</strong>
+                    <span>(11) 99999-9999</span>
+                    <small>Pedidos direto no chat</small>
+                </div>
+                <i class="fas fa-arrow-right social-arrow"></i>
+            </a>
+            <a href="https://tiktok.com/@pizzariadoevandro" target="_blank" class="social-card tiktok">
+                <i class="fab fa-tiktok"></i>
+                <div class="social-info">
+                    <strong>TikTok</strong>
+                    <span>@pizzariadoevandro</span>
+                    <small>+4.5k seguidores</small>
+                </div>
+                <i class="fas fa-arrow-right social-arrow"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section class="section" id="contato">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Contato & Localização</span>
+            <h2 class="section-title">Venha nos <span class="text-accent">visitar</span></h2>
+        </div>
+        <div class="contato-grid">
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <strong>Endereço</strong>
+                        <p>Rua das Pizzas, 123<br>Bairro Centro – São Paulo/SP</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <strong>Horário de Funcionamento</strong>
+                        <p>Seg a Qui: 18h às 23h<br>Sex e Sáb: 18h à 00h<br>Dom: 17h às 23h</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <strong>Telefone / WhatsApp</strong>
+                        <p>(11) 99999-9999<br>(11) 3333-4444</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <strong>E-mail</strong>
+                        <p>contato@pizzariadoevandro.com.br</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-placeholder">
+                <div class="map-content">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Rua das Pizzas, 123</h3>
+                    <p>Centro – São Paulo/SP</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn btn-primary btn-sm">
+                        <i class="fas fa-directions"></i> Abrir no Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-brand">
+                    <span class="brand-icon">🍕</span>
+                    <div class="brand-text">
+                        <span class="brand-name">Pizzaria</span>
+                        <span class="brand-sub">do Evandro</span>
+                    </div>
+                </div>
+                <p>Tradição, sabor e qualidade desde 2009. Cada pizza é feita com amor e ingredientes frescos para você.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/pizzariadoevandro" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/pizzariadoevandro" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://tiktok.com/@pizzariadoevandro" target="_blank"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#sobre">Nossa História</a></li>
+                    <li><a href="#depoimentos">Avaliações</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Categorias</h4>
+                <ul>
+                    <li><a href="#cardapio">🧀 Clássicas</a></li>
+                    <li><a href="#cardapio">⭐ Especiais</a></li>
+                    <li><a href="#cardapio">🍫 Doces</a></li>
+                    <li><a href="#cardapio">🥤 Bebidas</a></li>
+                </ul>
+            </div>
+            <div class="footer-hours">
+                <h4>Funcionamento</h4>
+                <div class="hours-list">
+                    <div><span>Seg – Qui</span><span>18h – 23h</span></div>
+                    <div><span>Sex – Sáb</span><span>18h – 00h</span></div>
+                    <div><span>Domingo</span><span>17h – 23h</span></div>
+                </div>
+                <div class="open-status" id="openStatus"></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Pizzaria do Evandro. Todos os direitos reservados.</p>
+            <p>Desenvolvido com ❤️ e muito queijo</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== CARRINHO LATERAL ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-cart"></i> Meu Pedido</h3>
+        <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+            <div class="cart-empty-icon">🛒</div>
+            <p>Seu carrinho está vazio</p>
+            <small>Adicione pizzas deliciosas!</small>
+        </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">
+            <span>Subtotal</span>
+            <strong id="cartTotal">R$ 0,00</strong>
+        </div>
+        <div class="cart-total">
+            <span>Taxa de entrega</span>
+            <strong id="deliveryFee">R$ 5,00</strong>
+        </div>
+        <div class="cart-total total-final">
+            <span>Total</span>
+            <strong id="cartTotalFinal">R$ 0,00</strong>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="openCheckout()">
+            <i class="fas fa-check-circle"></i> Finalizar Pedido
+        </button>
+        <button class="btn btn-outline btn-full btn-sm" onclick="clearCart()">
+            <i class="fas fa-trash"></i> Limpar carrinho
+        </button>
+    </div>
+</div>
+
+<!-- ===== MODAL CHECKOUT ===== -->
+<div class="modal-overlay" id="checkoutOverlay" onclick="closeCheckout(event)">
+    <div class="modal" id="checkoutModal">
+        <div class="modal-header">
+            <h3>🍕 Finalizar Pedido</h3>
+            <button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="checkout-steps">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <span>Seus Dados</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <span>Entrega</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <span>Pagamento</span>
+                </div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="checkout-step-content" id="stepContent1">
+                <h4>Seus dados</h4>
+                <div class="form-group">
+                    <label>Nome completo *</label>
+                    <input type="text" id="clientName" placeholder="Digite seu nome" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Telefone / WhatsApp *</label>
+                    <input type="tel" id="clientPhone" placeholder="(11) 99999-9999" class="form-input">
+                </div>
+                <div class="order-summary-mini">
+                    <h5>Resumo do pedido</h5>
+                    <div id="orderSummaryMini"></div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="checkout-step-content" id="stepContent2" style="display:none">
+                <h4>Tipo de entrega</h4>
+                <div class="delivery-options">
+                    <label class="delivery-option" id="optDelivery">
+                        <input type="radio" name="delivery" value="Delivery" checked onchange="toggleDelivery(this)">
+                        <div class="delivery-option-content">
+                            <i class="fas fa-motorcycle"></i>
+                            <div>
+                                <strong>Delivery</strong>
+                                <span>Entrega em até 45 min (+R$ 5,00)</span>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="delivery-option" id="optRetirada">
+                        <input type="radio" name="delivery" value="Retirada" onchange="toggleDelivery(this)">
+                        <div class="delivery-option-content">
+                            <i class="fas fa-store"></i>
+                            <div>
+                                <strong>Retirada no local</strong>
+                                <span>Retire na pizzaria sem taxa</span>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                <div id="deliveryAddressSection">
+                    <div class="form-group">
+                        <label>Endereço completo *</label>
+                        <input type="text" id="deliveryAddress" placeholder="Rua, número, bairro" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Complemento</label>
+                        <input type="text" id="deliveryComplement" placeholder="Apto, bloco, referência..." class="form-input">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observações (opcional)</label>
+                    <textarea id="orderNotes" placeholder="Ex: Sem cebola, massa fina..." class="form-input form-textarea"></textarea>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="checkout-step-content" id="stepContent3" style="display:none">
+                <h4>Forma de pagamento</h4>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="PIX" checked>
+                        <div class="payment-option-content">
+                            <span class="payment-icon">💠</span>
+                            <strong>PIX</strong>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Cartão de Crédito">
+                        <div class="payment-option-content">
+                            <span class="payment-icon">💳</span>
+                            <strong>Crédito</strong>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Cartão de Débito">
+                        <div class="payment-option-content">
+                            <span class="payment-icon">💰</span>
+                            <strong>Débito</strong>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Dinheiro">
+                        <div class="payment-option-content">
+                            <span class="payment-icon">💵</span>
+                            <strong>Dinheiro</strong>
+                        </div>
+                    </label>
+                </div>
+                <div class="order-total-summary">
+                    <div class="total-line"><span>Subtotal</span><span id="finalSubtotal">R$ 0,00</span></div>
+                    <div class="total-line"><span>Entrega</span><span id="finalDelivery">R$ 5,00</span></div>
+                    <div class="total-line total-highlight"><span>Total</span><span id="finalTotal">R$ 0,00</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="btnBack" onclick="prevStep()" style="display:none">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <button class="btn btn-primary" id="btnNext" onclick="nextStep()">
+                Próximo <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-success" id="btnFinish" onclick="submitOrder()" style="display:none">
+                <i class="fas fa-check"></i> Confirmar Pedido
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL SUCESSO ===== -->
+<div class="modal-overlay" id="successOverlay">
+    <div class="modal modal-success">
+        <div class="success-content">
+            <div class="success-icon">🎉</div>
+            <h2>Pedido Confirmado!</h2>
+            <p>Recebemos seu pedido e já estamos preparando sua pizza com todo amor.</p>
+            <div class="success-info" id="successOrderInfo"></div>
+            <p class="success-sub">Em breve entraremos em contato pelo número informado.</p>
+            <div class="success-actions">
+                <button class="btn btn-primary" onclick="closeSuccess()">Fazer novo pedido</button>
+                <a href="https://wa.me/5511999999999" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Acompanhar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== BOTÃO FLUTUANTE WHATSAPP ===== -->
+<a href="https://wa.me/5511999999999?text=Olá! Quero fazer um pedido!" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== BOTÃO VOLTAR AO TOPO ===== -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
